@@ -44,11 +44,12 @@ esp_loader_init_serial(&loader, &port.port);   // UART, USB CDC-ACM, …
 
 All init functions accept an `esp_loader_port_t *` (the embedded base of a caller-owned port struct):
 
-| Init function              | Interface   | Notes                                          |
-| -------------------------- | ----------- | ---------------------------------------------- |
-| `esp_loader_init_serial()` | Serial SLIP | UART, USB CDC-ACM, Linux tty; full feature set |
-| `esp_loader_init_spi()`    | SPI         | RAM download only                              |
-| `esp_loader_init_sdio()`   | SDIO        | Experimental; limited platform support         |
+| Init function                               | Interface   | Notes                                          |
+| ------------------------------------------- | ----------- | ---------------------------------------------- |
+| `esp_loader_init_serial()`                  | Serial SLIP | UART, USB CDC-ACM, Linux tty; full feature set |
+| `esp_loader_init_spi()`                     | SPI         | RAM download only                              |
+| `esp_loader_init_sdio()`                    | SDIO        | Experimental; uses bundled C5/C6 stubs         |
+| `esp_loader_init_sdio_with_stub_provider()` | SDIO        | Experimental; caller supplies the stub         |
 
 Functions not supported by a given protocol return `ESP_LOADER_ERROR_UNSUPPORTED_FUNC`.
 
