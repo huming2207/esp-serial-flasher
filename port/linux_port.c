@@ -77,6 +77,7 @@ static speed_t convert_baudrate(uint32_t baud)
     case 3000000: return B3000000;
     case 3500000: return B3500000;
     case 4000000: return B4000000;
+    case 5000000: return B5000000;
     default:      return (speed_t) - 1;
     }
 }
